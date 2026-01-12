@@ -1,0 +1,80 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,800;1,6..12,400&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f8fafc;
+    color: #1e293b;
+  }
+  
+  html.dark {
+    background-color: #0f172a;
+    color: #f1f5f9;
+  }
+  
+  body {
+    @apply font-sans text-secondary-800 bg-secondary-50 dark:text-secondary-100 dark:bg-secondary-900;
+  }
+  
+  html.theme-transition,
+  html.theme-transition body {
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+  }
+  
+  html.theme-transition h1,
+  html.theme-transition h2,
+  html.theme-transition h3,
+  html.theme-transition h4,
+  html.theme-transition h5,
+  html.theme-transition h6,
+  html.theme-transition [class*="font-bold"],
+  html.theme-transition [class*="font-semibold"] {
+    transition: color 0s ease-in-out !important;
+  }
+}
+
+@layer components {
+  .container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .btn {
+    @apply inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 dark:bg-primary-500 dark:hover:bg-primary-400 dark:focus:ring-primary-400;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  
+  .btn-secondary {
+    @apply inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-primary-700 bg-primary-100 hover:bg-primary-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 dark:text-primary-200 dark:bg-primary-900 dark:hover:bg-primary-800 dark:focus:ring-primary-400;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  
+  .input {
+    @apply block w-full rounded-md border-secondary-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm dark:border-secondary-600 dark:bg-secondary-800 dark:text-secondary-100;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  
+  .card {
+    @apply bg-white rounded-lg shadow-md overflow-hidden dark:bg-secondary-800 dark:shadow-lg;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .prose h2 {
+    @apply dark:text-white;
+    transition: color 0s ease-in-out !important;
+  }
+  
+  .prose p,
+  .prose ul,
+  .prose ol,
+  .prose li {
+    @apply dark:text-secondary-300;
+  }
+  
+  .prose strong {
+    @apply dark:text-white;
+  }
+}
